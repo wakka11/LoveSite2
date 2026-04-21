@@ -1,0 +1,188 @@
+/* Общие настройки для всего сайта */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #fff5f7;
+    font-family: 'Segoe UI', sans-serif;
+    color: #4a4a4a;
+    overflow-x: hidden;
+}
+
+/* Анимация падающих сердечек */
+.heart {
+    position: absolute;
+    color: #ffb6c1;
+    user-select: none;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Стили для Главной страницы (index.html) */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+    z-index: 10;
+    max-width: 450px;
+    backdrop-filter: blur(10px);
+}
+
+.photo-frame {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 20px;
+    border: 8px solid white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(-3deg);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h1, h2 {
+    color: #d63384;
+}
+
+.btn {
+    background: #ff4d6d;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    background: #ff758f;
+}
+
+/* Стили для страницы письма (letter.html) */
+.letter-body {
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+    padding: 40px 20px;
+}
+
+.letter-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 50px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+.text-content {
+    font-size: 1.15rem;
+    white-space: pre-line;
+    margin-bottom: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    color: #ff85a2;
+    text-decoration: none;
+}
+/* Стили для музыкального плеера */
+.music-player {
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff0f3;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.play-toggle {
+    background: #ff4d6d;
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.play-toggle:hover {
+    background: #ff758f;
+    transform: scale(1.1);
+}
+
+.music-info {
+    font-size: 0.9rem;
+    color: #d63384;
+    font-weight: bold;
+}
+.gallery {
+  display: flex;       /* Включаем гибкий контейнер */
+  flex-wrap: wrap;    /* Позволяет картинкам переноситься на новую строку, если они не влезают */
+  gap: 30px;           /* Расстояние между картинками */
+  justify-content: center; /* Выравнивание по центру страницы */
+}
+
+.gallery figure {
+  margin: 0;           /* Сбрасываем стандартные отступы браузера */
+  width: 400px;        /* Задаем фиксированную ширину контейнера для фото */
+}
+
+.gallery img {
+  width: 100%;         /* Картинка всегда занимает всю ширину контейнера figure */
+  height: auto;        /* Сохраняем пропорции */
+  display: block;
+}
+
+.gallery figcaption {
+  text-align: center;  /* Центрируем подпись */
+  padding-top: 8px;
+}

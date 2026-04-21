@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой</title>
+    <link rel="stylesheet" href="Love.css">
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="main-container">
+        <div class="card">
+            <div class="photo-frame">
+                <img src="LovePhoto1.jpg" alt="Ваше фото">
+            </div>
+            <h1>Ты — моё вдохновение</h1>
+            
+            <div class="music-player">
+                <button class="play-toggle" id="musicBtn" onclick="toggleMusic()">▶️</button>
+                <span class="music-info">Наша песенка)✨</span>
+            </div>
+
+            <p>Я подготовил для тебя кое что особенное...</p>
+            <a href="letter.html" class="btn">Открыть письмо ❤️</a>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '⏸️'; // Меняем иконку на паузу
+            } else {
+                audio.pause();
+                btn.innerHTML = '▶️'; // Меняем на плей
+            }
+        }
+
+        // Код для сердечек (оставляем без изменений)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>

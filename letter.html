@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё письмо тебе</title>
+    <link rel="stylesheet" href="Love.css">
+</head>
+<body class="letter-body">
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="letter-container">
+        <h2>Моя дорогая...</h2>
+        
+        <div class="music-player" style="margin-bottom: 30px;">
+            <button class="play-toggle" id="musicBtn" onclick="toggleMusic()">▶️</button>
+            <span class="music-info">Включи нашу музыку ✨</span>
+        </div>
+
+        <div class="text-content">
+            Пишу это и улыбаюсь, потому что думаю о тебе. 
+            
+            Знаешь, бывает так, что человек входит в твою жизнь и меняет всё вокруг. Для меня таким человеком стала ты. Я помню каждую нашу встречу, каждое "я тебя люблю", каждую улыбку, каждое милое слово, каждый твой взгляд и то, как ты смеешься — это мой самый любимый звук на свете.
+
+            С тобой даже обычные вещи становятся особенными. Поход в магазин, кружка чая, просмотр фильма или просто молчание вдвоем — всё это обретает смысл, потому что рядом ты.
+
+            Я бесконечно сильно люблю тебя, моя любимая, и я хочу чтобы ты всегда знала это и никогда не сомневалась. Я всегда буду рядом, не смотря ни на что, всегда буду любить тебя, беречь, ценить и уважать, ведь ты - самый дорогой, любимый и самый лучший человечек в моей жизни.
+
+            Ты у меня самая красивая, самая прекрасная, самая хорошая, самая очаровательная, самая неотразимая, самая милая, самая нежная, самая ласковая, самая умная, самая талантливая, самая обаятельная, самая восхитительная, самая желанная, самая любимая и единственная. Я очень горжусь тобой, ты умничка.
+
+            Спасибо тебе за то что ты рядом всегда, за твою любовь, заботу и за то, что ты есть в моей жизни. Я обещаю любить и беречь тебя и твою улыбку каждый день, навсегда.
+
+            Я тебя люблю. 
+        </div>
+        <center>
+            <a href="photo.html" class="btn">Тут наши фоточки ❤️</a>
+        </center>
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '⏸️';
+            } else {
+                audio.pause();
+                btn.innerHTML = '▶️';
+            }
+        }
+
+        /* Эффект сердечек */
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.animationDuration = Math.random() * 4 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+        window.onload = () => { audio.play(); btn.innerHTML = '⏸️'; };
+    </script>
+</body>
+</html>
